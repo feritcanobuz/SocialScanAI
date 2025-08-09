@@ -1,0 +1,35 @@
+version: "3.9"
+services:
+  backend:
+    build: .
+    container_name: socialscanai_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    restart: unless-stopped
+  
+  worker:
+    build: .
+    container_name: socialscanai_worker
+    command: ["python", "api/notification_worker.py"]
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    restart: unless-stopped
+  
+  frontend:
+    image: python:3.11-slim
+    container_name: socialscanai_frontend
+    working_dir: /frontend
+    volumes:
+      - ./frontend:/frontend
+    command: python -m http.server 8080
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
