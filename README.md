@@ -91,12 +91,19 @@ Sentiment verisi mevcutsa daha etkili, mevcut değilse puan ve değer metriği �
 ## Teknolojiler ve Araçlar
 
 **Programlama Dili**: Python
+
 **Web Framework**: FastAPI
+
 **AI/ML Modelleri**: OpenAI CLIP ViT-B-32, Sentence-Transformers (all-MiniLM-L6-v2)
+
 **Dil Modeli**: Google Gemini API
+
 **Bildirim Servisi**: Twilio WhatsApp API
+
 **Veri Depolama**: JSON dosyaları
+
 **Container Teknolojisi**: Docker
+
 **Frontend**: Vanilla HTML/CSS/JavaScript
 
 ## Proje Yapısı
